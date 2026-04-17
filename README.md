@@ -28,14 +28,6 @@ make
 ```
 This builds: `engine`, `memory_hog`, `cpu_hog`, `io_pulse`, and `monitor.ko`.
 
-### Load kernel module
-```bash
-sudo insmod monitor.ko
-# Allow dmesg access
-sudo sysctl kernel.dmesg_restrict=0
-# Verify device created
-ls -la /dev/container_monitor
-```
 
 ### Start supervisor (Terminal 1)
 ```bash
