@@ -1,6 +1,8 @@
-solved
-
-# Build artifacts (user-space)
+# User-space build artifacts
+/engine
+/memory_hog
+/cpu_hog
+/io_pulse
 boilerplate/engine
 boilerplate/memory_hog
 boilerplate/cpu_hog
@@ -11,28 +13,32 @@ boilerplate/io_pulse
 *.o
 *.mod
 *.mod.c
-Module.symvers
-modules.order
+*.mod.o
+*.symvers
+*.order
 *.cmd
+.*.cmd
+.*.o.d
+*.d
 .tmp_versions/
 
-# Root filesystems
+# Root filesystems & archive artifacts
+rootfs/
 rootfs-base/
 rootfs-*/
 *.tar.gz
+*.tar.gz.*
 
-# Logs
+# Logs and runtime sockets
 *.log
 logs/
-
-# Runtime socket
+*.out
 /tmp/mini_runtime.sock
 
-# Editor / OS junk
+# Editor & OS files
+.vscode/
+.idea/
 *.swp
 *~
-.vscode/
-rootfs/
-*.tar.gz
-*.o
-*.ko
+.DS_Store
+Thumbs.db

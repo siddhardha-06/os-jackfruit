@@ -1,4 +1,4 @@
-name: Submission Smoke Check
+name: CI Smoke Check
 
 on:
   push:
@@ -9,28 +9,28 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential
 
-      - name: Build CI-safe user-space targets
-        run: make -C boilerplate ci
+      - name: Build user-space runtime and workload targets
+        run: make ci
 
-      - name: Check engine usage path
+      - name: Validate engine CLI interface
         run: |
           set +e
-          ./boilerplate/engine >engine.out 2>&1
+          ./engine >engine.out 2>&1
           rc=$?
           if [ "$rc" -eq 0 ]; then
-            echo "./boilerplate/engine unexpectedly exited with status 0"
+            echo "./engine unexpectedly exited with status 0"
             exit 1
           fi
           if ! grep -q "Usage:" engine.out; then
-            echo "Expected usage output from ./boilerplate/engine"
+            echo "Expected usage output from ./engine"
             cat engine.out
             exit 1
           fi
